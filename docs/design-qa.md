@@ -1,4 +1,4 @@
-# design-qa — habit-tracker (Wave 7, 2026-11-09)
+# 초기 디자인 검토 — 하루의 결
 
 Grammar `continuous-world`, ground `light`. Type: Plus Jakarta Sans → Pretendard (one stack). UI ported from Lovable `continuum-daily-habit-tracker`.
 

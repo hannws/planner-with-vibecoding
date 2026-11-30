@@ -44,4 +44,4 @@
 
 ## 확인
 
-`templates/` 에서 `node _tools/check.mjs habit-tracker`. 375/402/1440 캡처를 직접 열어 고리·카드·스트립·표·습관별 카드·시트를 보고, 폰에서 `document.documentElement.scrollWidth` 가 뷰포트 폭과 같은지 확인한다.
+`npm run check`로 날짜 계산과 타입을 검사한다. 375/402/1440 화면에서 고리·카드·스트립·표·습관별 카드·시트를 보고, 폰에서 `document.documentElement.scrollWidth`가 뷰포트 폭과 같은지 확인한다.

@@ -6,7 +6,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "tsc -b && vite build",
     "db:init": "node scripts/db-init.mjs",
-    "check": "node ../_tools/check.mjs ."
+    "check": "node --test test/model.test.mjs && tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.worker.json"
   },
   "dependencies": {
     "hono": "^4.10.2",
