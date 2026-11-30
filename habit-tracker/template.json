@@ -1,0 +1,67 @@
+{
+  "id": "habit-tracker",
+  "version": 3,
+  "base_revision": "base-2026-11-09",
+  "title": "하루의 결",
+  "subtitle": "매일 습관을 체크하고 1년 기록으로 돌아보는 습관 기록장",
+  "capabilities": [
+    "오늘 체크",
+    "1년 기록",
+    "습관별 달력"
+  ],
+  "category": "personal",
+  "kind": "app",
+  "audience": [
+    "직장인",
+    "학생",
+    "개인 루틴 사용자"
+  ],
+  "variants": [
+    "학습 루틴",
+    "운동 습관",
+    "생활 기록"
+  ],
+  "visibility_default": "private",
+  "thumbnail": "docs/thumb.jpg",
+  "first_prompt": "매일 지키고 싶은 습관을 기록하는 앱을 만들어 줘. 오늘 완료한 만큼 고리가 차오르고, 지난 1년 기록을 한눈에 보고, 연속 실천 일수를 실제 기록으로 계산하고 싶어.",
+  "asks_user": [
+    "기록할 습관 이름과 한 줄 메모(3~6개가 보기 좋다)",
+    "지금까지 해 온 기록이 있으면 그 날짜들",
+    "이 브라우저에서 견본으로 써 볼지, 나만 여는 비밀번호로 기록을 저장할지",
+    "앱 이름과 한 줄 설명을 바꿀지"
+  ],
+  "runtime": {
+    "worker": true,
+    "d1": true,
+    "secrets": [
+      "ADMIN_TOKEN"
+    ],
+    "cron": false,
+    "gateway_calls_at_runtime": false
+  },
+  "owner_pages": [
+    "GET/PUT /api/data (Bearer ADMIN_TOKEN)"
+  ],
+  "baze_at_build": [],
+  "privacy": {
+    "noindex": true,
+    "retention": "소유자가 삭제할 때까지. 데모는 이 브라우저에만 저장."
+  },
+  "grammar": "continuous-world",
+  "ground": "light",
+  "signature_move": "습관 하나당 그 습관의 색으로 된 호가 모인 오늘 고리가 체크할 때마다 차오르고, 체크 원은 색이 번지며 체크가 튀어 오른다. 연속 일수가 이정표(첫 기록·3·7·14·21·30·50·100·365일)에 닿으면 점이 터지며 배지가 뜬다 — 모션 감소에서는 배지만 정적으로 남는다.",
+  "type_pair": [
+    "Plus Jakarta Sans",
+    "Pretendard"
+  ],
+  "design_style": "Lovable 「Continuum」 앱 화면을 옮긴 차분한 습관 앱. 따뜻한 미색 바닥에 흰 카드, 카드마다 습관 색 막대와 48px 둥근 체크, 아래에 떠 있는 반투명 도크(오늘·기록·습관 추가), 아래에서 튀어 오르는 편집 시트. 라틴·숫자는 Plus Jakarta Sans, 한글은 Pretendard, 갈색 한 색이 버튼과 히트 칸을 맡는다.",
+  "interaction_label": "체크하면 그 습관의 호가 고리에 차오르고 마지막 체크에 고리가 한 번 맥동한다. 연간 기록 365칸을 누르거나 방향키로 옮겨 Enter 를 치면 그날의 화면으로 돌아가고, 최근 7일 표의 칸으로 지난 체크를 고친다. 습관별 카드에 최근 7일 막대, 지금·최고 연속, 30일 달성률, 30일 달력이 있다.",
+  "fingerprint": {
+    "nav": "thin top row (wordmark, storage state, owner-key button) plus a floating translucent bottom dock: 오늘 · 기록 with a sliding pill indicator, and a filled 습관 추가 button",
+    "hero": "the working screen itself: greeting, 오늘의 루틴 title with date and done count, a segmented ring in habit colours (right of the title on phones, sticky card on desktop), white habit cards with colour bars and round checks",
+    "acts": "today list → 기록: three-number stats card → 연간 heat strip card → 최근 7일 table card → per-habit insight cards (sparkline, 3 stat tiles, 30-day Monday-first calendar)",
+    "close": "two quiet footer lines: name + one-line description, then the single 견본/storage note"
+  },
+  "verified": "docs/check-report.json",
+  "reference": "Lovable 템플릿 continuum-daily-habit-tracker(notes/lovable-ref/) 의 앱 화면 UI 를 이식; 연간 스트립은 GitHub 기여 그래프의 관례(주 열 × 요일 행)"
+}
